@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Todo } from './todo.model';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +7,11 @@ import { Component } from '@angular/core';
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'to-do-supabase-angular';
+  todos!: Todo[];
+  todo!: Todo;
+  actionLabel!: string;
+  constructor(){
+  }
+
+  check(todo:Todo){}
 }
