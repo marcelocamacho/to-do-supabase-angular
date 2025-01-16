@@ -27,6 +27,10 @@ export class AppComponent {
   check(todo:Todo){}
 
   addTodo(){
+    if(this.todo.id){
+      this.update();
+      return;
+    }
     this.api.addTodo(this.todo);
     this.getTodos();
 
@@ -35,6 +39,17 @@ export class AppComponent {
     //     console.log(payload)
     //   }
     // })
+  }
+
+  seleciona(todo:Todo){
+    this.todo = todo;
+  }
+  update(){
+    this.api.update(this.todo)
+    .then(()=>{
+      let index = this.todos?.findIndex(t=>t.id == this.todo.id);
+      this.todos[index] = this.todo;
+    })
   }
 
 

@@ -40,4 +40,13 @@ export class ApiService {
     return {data,error}
   }
 
+  async update(todo:Todo){
+    const {data, error} = await this.supabase
+    .from('todos')
+    .update(todo)
+    .match({id:todo.id});
+    //.eq('id',todo.id)
+
+    return {data,error};
+  }
 }
