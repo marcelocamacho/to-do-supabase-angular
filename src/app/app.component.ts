@@ -8,22 +8,35 @@ import { ApiService } from './api.service';
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  todos!: Todo[];
+  todos?: Todo[] | null;
   todo!: Todo;
   actionLabel!: string;
 
   constructor(private api: ApiService){
     this.todo = new Todo();
+    this.getTodos();
   }
 
+  getTodos(){
+    this.api.getTodos().then(
+      (payload) => {
+        this.todos = payload.data;
+      }
+    )
+  }
   check(todo:Todo){}
 
   addTodo(){
-    this.api.addTodo(this.todo)
-    .then( (payload) => {
-      if(payload != null || payload != undefined){
-        console.log(payload.data);
-      } 
-    })
+    this.api.addTodo(this.todo);
+    this.getTodos();
+
+    // .then( (payload) => {
+    //   if(payload.data != null || payload.data != undefined){
+    //     console.log(payload)
+    //   }
+    // })
   }
+
+
+
 }

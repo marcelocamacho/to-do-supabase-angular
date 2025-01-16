@@ -18,10 +18,26 @@ export class ApiService {
    }
 
    async addTodo(todo:Todo){
-    const {data, error} = await this.supabase
-    .from('todos').insert(todo);
-
-    return {data, error}
+    const {error} = await this.supabase
+      .from('todos')
+      .insert(todo);
+    //   .then( (code) => {
+    //     if(code.status==201){
+    //       data = todo;
+    //     }
+    //   },
+    //   (err) => {return err}
+    // );
+    // return {data, error}
+    return error;
    }
-   
+
+   async getTodos(){
+    const {data, error} = await this.supabase
+      .from('todos')
+      .select('*');
+
+    return {data,error}
+  }
+
 }
