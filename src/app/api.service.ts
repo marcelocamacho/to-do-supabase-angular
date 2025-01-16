@@ -49,4 +49,14 @@ export class ApiService {
 
     return {data,error};
   }
+
+  async delete(todo:Todo){
+    const {data, error} = await this.supabase
+    .from('todos')
+    .delete()
+    .match({id:todo.id});
+    //.eq('id',todo.id)
+
+    return {data,error};
+  }
 }
