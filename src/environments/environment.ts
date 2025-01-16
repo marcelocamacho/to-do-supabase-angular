@@ -6,8 +6,8 @@
 
 export const environment = {
   production: false,
-  supabaseUrl: import.meta.env.SUPABASE_URL || "",
-  supbaseKey: import.meta.env.SUPABASE_KEY || ""
+  supabaseUrl: import.meta.env.NG_APP_SUPABASE_URL,
+  supbaseKey: import.meta.env.NG_APP_SUPABASE_KEY
 };
 
 /*
